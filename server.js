@@ -137,11 +137,10 @@ app.get('/api/get-health-data', (req, res) => {
     res.json(null);
 });
 
-// 启动
-app.listen(PORT, () => {
-    console.log('\n========================================');
-    console.log('   吃了吗 - AI健康饮食助手');
-    console.log('========================================');
-    console.log(`✅ 服务器运行: http://localhost:${PORT}`);
-    console.log('========================================\n');
+// 根路径返回index.html
+app.get('/', (req, res) => {
+    res.sendFile(__dirname + '/index.html');
 });
+
+// Vercel需要导出app
+module.exports = app;
